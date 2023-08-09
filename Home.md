@@ -30,7 +30,7 @@ Después de ensamblar el programa en la memoria, se podrá observar el código d
 
 ### Comparación
 
-Al igual que en otros lenguajes de ensamblador, podemos hacer saltos en el programa para seguir una secuencia acorde a los valores de entrada proporcionados por el usuario. En este ejemplo usaremos las instrucciones ```subt```, ```skipcond```, ```jump```, ```clear```:
+Al igual que en otros lenguajes de ensamblador, podemos hacer saltos en el programa para seguir una secuencia acorde a los valores de entrada proporcionados por el usuario. En este ejemplo usaremos las instrucciones ```subt```, ```skipcond```, ```jump```, ```load```, ```clear```:
 
 ``` asm
 Input
@@ -50,3 +50,31 @@ S, Dec 1
 ``` 
 
 El ejemplo compara el valor de la entrada proporcionado por el usuario y el valor de X. Sí son iguales la salida es 1, de lo contrario la salida es cero.
+
+### Almacenamiento indirecto
+
+Para poder trabajar con grandes volúmenes de datos, es necesario usar direccionamiento indirecto de memoria. Para este caso usaremos la instrucción ```storei```, que nos permite dirigir a una localidad específica, la lectura de un registro.
+
+``` asm
+loop,   Load Z
+        Add bp
+        Store Y
+        Load bp
+        Add one
+        Store bp
+        Input
+        StoreI Y
+        Load counter
+        Subt one
+        Store counter
+        Skipcond 400
+        Jump loop
+Halt
+
+Y, DEC 0
+counter, DEC 50
+bp, DEC 0
+one, DEC 1
+Z, HEX 070
+```
+En el ejemplo vamos a leer 50 datos proporcionados por el usuario (variable ```counter```) y se alamacenan en la localidad ```Z```. Es importante observar en la simulación, la forma en la que se van escribiendo en cada localidad de memoria, el dato proporcionado por el usuario
