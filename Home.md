@@ -9,7 +9,7 @@ El menú ejemplos les proporciona códigos donde pueden observar la forma en la 
 
 ### Operadores básicos
 
-Comenzaremos el estudio de la arquitectura MARIE con las instruciiones básicas (``` input```, ```store```, ```add```, ```output```, ```halt``` ) del ejemplo suma en el menú ejemplos del entorno gráfico de la herramienta que estamos empleando:
+Comenzaremos el estudio de la arquitectura MARIE con las instruciiones básicas (```input```, ```store```, ```add```, ```output```, ```halt``` ) del ejemplo suma en el menú ejemplos del entorno gráfico de la herramienta que estamos empleando:
 
 ```asm
 Input
@@ -24,4 +24,29 @@ Halt
 X, DEC 0
 Y, DEC 0
 ```
+Después de ensamblar el programa en la memoria, se podrá observar el código de cada instrucción y la localidad de memoria que hace referencia para su ejecución. Es importante notar la forma en la que cada instrucción se escribe en memoria, siguiendo el orden que aparece en el código original.
 
+![Screenshot from 2023-08-09 12-07-52](https://github.com/etorresr/TC1032_Marie_examples/assets/49214324/9980050c-b548-4962-a0a6-46f8974874b3)
+
+### Comparación
+
+Al igual que en otros lenguajes de ensamblador, podemos hacer saltos en el programa para seguir una secuencia acorde a los valores de entrada proporcionados por el usuario. En este ejemplo usaremos las instrucciones ```subt```, ```skipcond```, ```jump```, ```clear```:
+
+``` asm
+Input
+Subt X
+Skipcond 400
+Jump fin
+Jump finn
+fin, Clear
+Output
+Halt
+finn, Load S
+Output
+Halt
+
+X, Dec 30
+S, Dec 1
+``` 
+
+El ejemplo compara el valor de la entrada proporcionado por el usuario y el valor de X. Sí son iguales la salida es 1, de lo contrario la salida es cero.
